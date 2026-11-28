@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -22,7 +22,7 @@ RUN set -eux;\
   export DEBIAN_FRONTEND=noninteractive;\
   apt-get update;\
   apt-get -yqq install python3-distutils python3-lib2to3;\
-  curl $DOPT -o /tmp/f.deb $DURL/sw/opensource/matrix/deb/matrix-synapse-py3_$VER+${OSC}1_amd64.deb;\
+  curl $SRC_OPT -o /tmp/f.deb $SRC_URI/sw/oss/matrix/deb/matrix-synapse-py3_$VER+${OSC}1_amd64.deb;\
   apt-get -yqq install /tmp/f.deb;\
   apt-get clean;\
   rm -rf /var/lib/apt/lists;\

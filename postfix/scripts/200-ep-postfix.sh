@@ -10,7 +10,7 @@ echo "    POSTFIX_OPTS = $POSTFIX_OPTS"
 echo "    POSTFIX_MODE = $POSTFIX_MODE"
 echo
 
-if [ "$POSTFIX_MODE" = "oos" ]; then
+if [[ "$POSTFIX_MODE" == "oos" ]]; then
   echo "I: operation mode: out-of-service"
   set -x
   exec -a '[postfix-mode-oos]' sleep 666d
@@ -35,20 +35,20 @@ regexp_tables="
   table_regexp_header_checks
 "
 for t in $hash_tables; do
-  if [ ! -f $POSTFIX_CDIR/$t ]; then
+  if [[ ! -f $POSTFIX_CDIR/$t ]]; then
     set -x
-    touch $POSTFIX_CDIR/$t
+    touch "$POSTFIX_CDIR/$t"
     { set +x; } 2>/dev/null
   fi
   set -x
-  postmap $POSTFIX_CDIR/$t
+  postmap "$POSTFIX_CDIR/$t"
   { set +x; } 2>/dev/null
 done
 
 for t in $regexp_tables; do
-  if [ ! -f $POSTFIX_CDIR/$t ]; then
+  if [[ ! -f $POSTFIX_CDIR/$t ]]; then
     set -x
-    touch $POSTFIX_CDIR/$t
+    touch "$POSTFIX_CDIR/$t"
     { set +x; } 2>/dev/null
   fi
 done
@@ -60,4 +60,4 @@ if [ -x /usr/lib/postfix/configure-instance.sh ]; then
 fi
 
 set -x
-exec postfix -c $POSTFIX_CDIR $POSTFIX_OPTS start-fg
+exec postfix -c "$POSTFIX_CDIR" $POSTFIX_OPTS start-fg

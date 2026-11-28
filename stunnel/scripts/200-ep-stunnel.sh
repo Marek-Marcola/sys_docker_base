@@ -10,17 +10,17 @@ echo "    STUNNEL_CONF = $STUNNEL_CONF"
 echo "    STUNNEL_MODE = $STUNNEL_MODE"
 echo
 
-if [ "$STUNNEL_MODE" = "oos" ]; then
+if [[ "$STUNNEL_MODE" == "oos" ]]; then
   echo "I: operation mode: out-of-service"
   set -x
   exec -a '[stunnel-mode-oos]' sleep 666d
 fi
 
-if [ ! -f $STUNNEL_CONF ]; then
+if [[ ! -f $STUNNEL_CONF ]]; then
   echo "E: no config file: $STUNNEL_CONF"
   exit 1
 fi
 
 set -x
 stunnel -version
-exec stunnel $STUNNEL_CONF
+exec stunnel "$STUNNEL_CONF"

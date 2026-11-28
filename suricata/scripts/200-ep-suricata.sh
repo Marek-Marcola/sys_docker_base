@@ -20,11 +20,11 @@ if [ "$SURICATA_MODE" = "oos" ]; then
   exec -a '[suricata-mode-oos]' sleep 666d
 fi
 
-if [ ! -f $SURICATA_CONF ]; then
+if [[ ! -f $SURICATA_CONF ]]; then
   echo "E: no config file: $SURICATA_CONF"
   exit 1
 fi
 
 set -x
 suricata -V
-exec suricata -c $SURICATA_CONF $SURICATA_OPTS
+exec suricata -c "$SURICATA_CONF" $SURICATA_OPTS

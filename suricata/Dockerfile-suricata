@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -18,7 +18,7 @@ ENV PATH /usr/local/suricata-$VER/bin:$PATH
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN set -eux;\
-  if expr match $OSN debian; then\
+  if expr "$OSN" : debian; then\
     export DEBIAN_FRONTEND=noninteractive;\
     apt-get update;\
     apt-get -yqq --no-install-recommends --no-install-suggests install libjansson-dev libpcap-dev libpcre2-dev;\
@@ -31,7 +31,7 @@ RUN set -eux;\
   [ -z "$(id -g none)" ] && groupadd -g 666 none;\
   [ -z "$(id -u none)" ] && useradd -r -u 666 -g 666 -m -s /bin/bash none;\
   cd /usr/local;\
-  curl $DOPT $DURL/sw/oss/suricata/bin/suricata-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
+  curl $SRC_OPT $SRC_URI/sw/oss/suricata/bin/suricata-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv suricata-$VER suricata;\
   mkdir -pv /var/opt/suricata /var/log/suricata;\
   chown -Rv none:none /var/opt/suricata /var/log/suricata;\

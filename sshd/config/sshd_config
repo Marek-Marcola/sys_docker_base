@@ -4,7 +4,9 @@ HostKey /usr/local/etc/ssh/ssh_host_rsa_key
 
 UseDNS no
 
+PasswordAuthentication yes
 PermitRootLogin no
+
 X11Forwarding no
 AllowTcpForwarding no
 

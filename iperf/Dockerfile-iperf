@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -28,10 +28,10 @@ RUN set -eux;\
   [ "$(id -g none)" = "" ] && groupadd -g 666 none;\
   [ "$(id -u none)" = "" ] && useradd -u 666 -g 666 -m -s /bin/bash none;\
   cd /usr/local;\
-  curl $DOPT $DURL/sw/opensource/iperf/bin/iperf-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
+  curl $SRC_OPT $SRC_URI/sw/oss/iperf/bin/iperf-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv iperf-$VER iperf;\
   S=zlocal-iperf.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/101312-iperf/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/101312-iperf/files/$S || echo Script $S not available;\
   ls -l /usr/local;\
   iperf3 -v;
 

@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-iperf-nat
+    # cat /usr/local/etc/cman.d/c-iperf-nat
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/iperf:$V}
     OPTS=(
@@ -34,7 +34,7 @@ cman env:
      "port 5001 - iperf"
     )
     
-    # cat /usr/local/etc/cman.d/ap-iperf-raw
+    # cat /usr/local/etc/cman.d/c-iperf-raw
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/iperf:$V}
     OPTS=(
@@ -55,7 +55,7 @@ cman env:
      "port 5001 - iperf"
     )
 
-    # cat /usr/local/etc/cman.d/ap-iperf-server
+    # cat /usr/local/etc/cman.d/c-iperf-server
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/iperf:$V}
     OPTS=(

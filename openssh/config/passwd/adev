@@ -1,0 +1,4 @@
+#!/bin/bash
+groupadd -g 441 adev
+useradd -u 441 -g 441 -G prog -c adev -s /bin/bash -m adev
+echo adev:xxxxxxx | chpasswd

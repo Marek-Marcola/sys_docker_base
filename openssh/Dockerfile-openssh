@@ -13,18 +13,21 @@ LABEL info.name="$REPO:$VER"
 LABEL info.date="$DATE"
 
 ENV INFO_DATE=$DATE INFO_REPO=$REPO INFO_VER=$VER INFO_FROM=$FROM
-ENV PATH /usr/local/openssh-$VER/bin:$PATH
+ENV PATH /usr/local/openssh-$VER/bin:/usr/local/openssh-$VER/sbin:$PATH
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN set -eux;\
   [ -z "$(id -g none)" ] && groupadd -g 666 none;\
   [ -z "$(id -u none)" ] && useradd -u 666 -g 666 -m -s /bin/bash none;\
+  [ -z "$(id -g sshd)" ] && groupadd -g 667 sshd;\
+  [ -z "$(id -u sshd)" ] && useradd -u 667 -g 667 -m -s /bin/bash sshd;\
   cd /usr/local;\
   curl $SRC_OPT $SRC_URI/sw/oss/openssh/bin/openssh-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv openssh-$VER openssh;\
   chown -R root:root openssh-$VER;\
   mkdir -pv etc/ssh;\
+  mkdir -pv /var/empty;\
   ls -l /usr/local;\
   ssh -Q kex;\
   ssh -Q key;\
@@ -37,3 +40,7 @@ RUN set -eux;\
   echo "info.name = $REPO:$VER";\
   echo "info.from = $FROM";\
  ) > /version.d/version-$REPO.txt;
+
+COPY config/sshd_config /usr/local/etc/ssh/
+COPY scripts/[0-9]*.sh /cmd.d/
+CMD ["/cmd.sh"]

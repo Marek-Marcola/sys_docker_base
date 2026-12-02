@@ -6,8 +6,8 @@ echo "env config:"
 echo "    SSLDUMP_OPTS = $SSLDUMP_OPTS"
 echo
 
-if [ -z "$SSLDUMP_OPTS" ]; then
-  echo "I: empty SSLDUMP_OPTS - running shell"
+if [[ -z $SSLDUMP_OPTS ]]; then
+  echo "I: empty SSLDUMP_OPTS: running shell"
   /bin/bash -l
   exit 0
 fi

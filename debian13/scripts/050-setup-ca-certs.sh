@@ -6,9 +6,9 @@ set -x
 
 if [[ -d $D ]]; then
   pushd $D
-  ls *.crt | \
-  while read f; do
-    ln -snfv $D/$f /usr/local/share/ca-certificates
+  ls -- *.crt | \
+  while read -r f; do
+    ln -snfv $D/"$f" /usr/local/share/ca-certificates
   done
   update-ca-certificates
   popd

@@ -4,7 +4,7 @@
 
 echo "env config:"
 echo "    SHELLCHECK_OPTS = $SHELLCHECK_OPTS"
-echo "    CONTAINER_ARGS  = $CONTAINER_ARGS"
+echo "    CONTAINER_ARGS  = ${CONTAINER_ARGS[*]}"
 echo
 
 set -x
@@ -13,9 +13,9 @@ shellcheck --version
 
 SF=$(ls -- *.sh 2>/dev/null)
 
-if [ -n "$CONTAINER_ARGS" ]; then
+if [[ -n "$CONTAINER_ARGS" ]]; then
   set -x
-  shellcheck $SHELLCHECK_OPTS $CONTAINER_ARGS
+  shellcheck $SHELLCHECK_OPTS "${CONTAINER_ARGS[@]}"
   { set +x; } 2>/dev/null
 elif [ -n "$SF" ]; then
   for f in $SF; do
@@ -26,5 +26,5 @@ elif [ -n "$SF" ]; then
   done
 else
   echo
-  echo "I: no shell file(s) found"
+  echo "I: no shell script(s) found"
 fi

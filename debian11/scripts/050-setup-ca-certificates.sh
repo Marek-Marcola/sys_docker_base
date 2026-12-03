@@ -1,12 +1,15 @@
 #!/bin/bash
 
+D=/usr/local/etc/pki/ca-certs.d
+
 set -x
 
-if [ -d /usr/local/etc/pki/ca-certificates ]; then
-  cd /usr/local/etc/pki/ca-certificates
-  ls *.crt | \
-  while read d; do
-    ln -snfv /usr/local/etc/pki/ca-certificates/$d /usr/local/share/ca-certificates
+if [[ -d $D ]]; then
+  pushd $D
+  ls -- *.crt | \
+  while read -r f; do
+    ln -snfv $D/"$f" /usr/local/share/ca-certificates
   done
   update-ca-certificates
+  popd
 fi

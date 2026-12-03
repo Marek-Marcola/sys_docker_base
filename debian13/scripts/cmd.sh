@@ -6,9 +6,9 @@ export CONTAINER_ARGS=$@
 
 echo "$_ID: start: $(date '+%Y-%m-%d %H:%M:%S')"
 
-if [ -d /cmd.d ]; then
+if [[ -d /cmd.d ]]; then
   for i in /cmd.d/*.sh; do
-    if [ -x $i ]; then
+    if [[ -x $i ]]; then
       echo
       echo "$_ID: source: $i"
       source $i

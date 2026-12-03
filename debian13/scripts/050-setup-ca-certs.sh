@@ -4,7 +4,7 @@ D=/usr/local/etc/pki/ca-certs.d
 
 set -x
 
-if [ -d $D ]; then
+if [[ -d $D ]]; then
   pushd $D
   ls *.crt | \
   while read f; do

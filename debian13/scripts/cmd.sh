@@ -11,7 +11,7 @@ if [[ -d /cmd.d ]]; then
     if [[ -x $i ]]; then
       echo
       echo "$_ID: source: $i"
-      source $i
+      source "$i"
       { set +ex; } 2>/dev/null
     fi
   done

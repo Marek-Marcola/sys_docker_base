@@ -10,10 +10,10 @@ echo "    FREERADIUS_CONF = $FREERADIUS_CONF"
 echo "    FREERADIUS_OPTS = $FREERADIUS_OPTS"
 echo
 
-if [ ! -d $FREERADIUS_CONF ]; then
+if [[ ! -d $FREERADIUS_CONF ]]; then
   echo "E: no config directory: $FREERADIUS_CONF"
   exit 1
 fi
 
 set -x
-exec radiusd -d $FREERADIUS_CONF -f -l stdout $FREERADIUS_OPTS
+exec radiusd -d "$FREERADIUS_CONF" -f -l stdout $FREERADIUS_OPTS

@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -18,25 +18,25 @@ ENV PATH /usr/local/freeradius-$VER/bin:/usr/local/freeradius-$VER/sbin:$PATH
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN set -eux;\
-  if expr match $OSN debian; then\
+  if expr "$OSN" : debian; then\
     export DEBIAN_FRONTEND=noninteractive;\
     apt-get update;\
     apt-get -yqq install libtalloc2;\
     apt-get clean;\
     rm -rf /var/lib/apt/lists;\
   fi;\
-  if expr match $OSN centos; then\
+  if expr "$OSN" : centos; then\
     yum -y install libtalloc openldap;\
     yum clean all;\
   fi;\
-  if expr match $OSN rocky; then\
+  if expr "$OSN" : rocky; then\
     yum -y install libtalloc openldap;\
     yum clean all;\
   fi;\
   groupadd -g 95 radiusd;\
   useradd -u 95 -g 95 -m -s /bin/bash radiusd;\
   cd /usr/local;\
-  curl $DOPT $DURL/sw/opensource/freeradius/bin/freeradius-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
+  curl $SRC_OPT $SRC_URI/sw/oss/freeradius/bin/freeradius-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv freeradius-$VER freeradius;\
   chown -R root:root freeradius-$VER;\
   mkdir -pv /var/lib/radiusd /var/run/radiusd /var/log/radius/radacct;\

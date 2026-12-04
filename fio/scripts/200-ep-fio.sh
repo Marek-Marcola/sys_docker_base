@@ -6,7 +6,7 @@ echo "env config:"
 echo "    FIO_OPTS = $FIO_OPTS"
 echo
 
-if [ -z "$FIO_OPTS" ]; then
+if [[ -z $FIO_OPTS ]]; then
   echo "I: empty FIO_OPTS: running shell"
   /bin/bash -l
   exit 0

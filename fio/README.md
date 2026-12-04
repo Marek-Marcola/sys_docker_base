@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-fio-v01
+    # cat /usr/local/etc/cman.d/c-fio-v01
     FIO_OPTS="
     --loops=1
     --numjobs=1

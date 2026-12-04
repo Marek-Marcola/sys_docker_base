@@ -10,11 +10,11 @@ echo "    HOSTAPD_CONF = $HOSTAPD_CONF"
 echo "    HOSTAPD_OPTS = $HOSTAPD_OPTS"
 echo
 
-if [ ! -f $HOSTAPD_CONF ]; then
+if [[ ! -f $HOSTAPD_CONF ]]; then
   echo "E: no config file: $HOSTAPD_CONF"
   exit 1
 fi
 
 set -x
 hostapd -v
-exec hostapd $HOSTAPD_CONF $HOSTAPD_OPTS
+exec hostapd "$HOSTAPD_CONF" $HOSTAPD_OPTS

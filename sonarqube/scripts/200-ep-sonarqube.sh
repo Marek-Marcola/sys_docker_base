@@ -6,13 +6,13 @@ echo "env config:"
 echo "    SONARQUBE_MODE = $SONARQUBE_MODE"
 echo
 
-if [ "$SONARQUBE_MODE" = "oos" ]; then
+if [[ "$SONARQUBE_MODE" == "oos" ]]; then
   echo "I: operation mode: out-of-service"
   set -x
   exec -a '[sonarqube-mode-oos]' sleep 666d
 fi
 
-if [ ! -d /usr/local/sonarqube/conf ]; then
+if [[ ! -d /usr/local/sonarqube/conf ]]; then
   echo "E: no config directory: /usr/local/sonarqube/conf"
   exit 1
 fi

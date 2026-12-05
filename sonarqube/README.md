@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-sonarqube-dc5
+    # cat /usr/local/etc/cman.d/c-sonarqube-dc5
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/sonarqube:$V}
     OPTS=(

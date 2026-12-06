@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 ARG APT_URI=""
 ARG APT_PROXY=""
 
@@ -47,19 +47,19 @@ RUN set -eux;\
   cp -v /root/.bashrc /root/.bashrc.b$(date +%y%m%d);\
   cp -v /root/.bashrc.original /root/.bashrc;\
   S=zlocal-0001.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/001900-kali/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/001900-kali/files/$S || echo Script $S not available;\
   S=zlocal-0002.bash;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/001900-kali/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/001900-kali/files/$S || echo Script $S not available;\
   S=zlocal-0010.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/001900-kali/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/001900-kali/files/$S || echo Script $S not available;\
   S=zlocal-ip.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/001900-kali/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/001900-kali/files/$S || echo Script $S not available;\
   S=zlocal-searchsploit.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/001200-pentests/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/001200-pentests/files/$S || echo Script $S not available;\
   S=zlocal-apt.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/001900-kali/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/001900-kali/files/$S || echo Script $S not available;\
   S=zlocal-cdev-image.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/999210-cdev/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/999210-cdev/files/$S || echo Script $S not available;\
   cat /etc/os-release;\
   cat /etc/debian_version;
 

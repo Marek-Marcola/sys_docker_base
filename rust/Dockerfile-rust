@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -20,7 +20,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN set -eux;\
   cd /usr/local;\
   mkdir /tmp/t;\
-  curl $DOPT $DURL/sw/opensource/rust/bin/rust-$VER-$OSA-unknown-linux-gnu.tar.xz | tar xJf - --strip-components=1 -C /tmp/t;\
+  curl $SRC_OPT $SRC_URI/sw/oss/rust/bin/rust-$VER-$OSA-unknown-linux-gnu.tar.xz | tar xJf - --strip-components=1 -C /tmp/t;\
   /tmp/t/install.sh --prefix=/usr/local/rust-$VER;\
   rm -rf /tmp/t;\
   ln -snfv rust-$VER rust;\

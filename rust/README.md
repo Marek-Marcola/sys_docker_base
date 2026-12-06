@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-rust
+    # cat /usr/local/etc/cman.d/c-rust
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/rust:$V}
     WDIR=/tmp

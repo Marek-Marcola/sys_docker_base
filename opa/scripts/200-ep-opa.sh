@@ -2,7 +2,7 @@
 
 [[ -z $OPA_OPTS ]] && OPA_OPTS=""
 
-OPA_OPTS=$(echo $OPA_OPTS|sed 's/__/ /g')
+OPA_OPTS=${OPA_OPTS//__/ }
 
 echo "env config:"
 echo "    OPA_OPTS = $OPA_OPTS"

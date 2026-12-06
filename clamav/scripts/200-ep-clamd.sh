@@ -8,12 +8,12 @@ echo "    CLAMAV_ID   = $CLAMAV_ID"
 echo "    CLAMAV_CONF = $CLAMAV_CONF"
 echo
 
-if [ ! -f $CLAMAV_CONF ]; then
+if [[ ! -f $CLAMAV_CONF ]]; then
   echo "E: no config file: $CLAMAV_CONF"
   exit 1
 fi
 
-if [ ! -f /var/opt/clamav/main.cvd ]; then
+if [[ ! -f /var/opt/clamav/main.cvd ]]; then
   set -ex
   freshclam --config-file=/usr/local/etc/clamav/freshclam${CLAMAV_ID:+-}${CLAMAV_ID}.conf
   { set +ex; } 2>/dev/null
@@ -21,4 +21,4 @@ fi
 
 set -x
 clamconf --non-default 
-exec clamd -c $CLAMAV_CONF
+exec clamd -c "$CLAMAV_CONF"

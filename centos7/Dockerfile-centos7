@@ -31,8 +31,9 @@ RUN set -eux;\
   yum-config-manager --disable '*' > /dev/null;\
   yum-config-manager --enable everything-$VER,updates-$VER > /dev/null;\
   rpm --import /etc/pki/rpm-gpg/*;\
-  yum -y update;\
-  yum -y install net-tools iproute nmap lsof strace telnet git curl wget bind-utils which unzip python-setuptools;\
+  yum update -y;\
+  yum install -y net-tools iproute nmap lsof strace telnet git curl wget bind-utils which unzip python-setuptools;\
+  yum install -y environment-modules gettext;\
   yum clean all;\
   S=zlocal-0001.sh;\
   curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/001540-centos7/files/$S || echo Script $S not available;\
@@ -47,6 +48,10 @@ RUN set -eux;\
   S=zlocal-readme.bash;\
   curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/001500-linux_admin/files/$S || echo Script $S not available;\
   mkdir -pv /usr/local/etc/doc;\
+  S=zlocal-env-module.sh;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/001540-centos7/files/$S || echo Script $S not available;\
+  mkdir -pv /usr/local/etc/modulefiles;\
+  mkdir -pv /opt/local/etc/modulefiles;\
   S=zlocal-cdev-image.sh;\
   curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/999210-cdev/files/$S || echo Script $S not available;\
   cat /etc/redhat-release;

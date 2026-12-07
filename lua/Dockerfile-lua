@@ -1,0 +1,32 @@
+ARG FROM
+FROM $FROM
+
+ARG DATE
+ARG FROM
+ARG REPO
+ARG VER
+ARG SRC_URI
+ARG SRC_OPT
+
+LABEL info.from="$FROM"
+LABEL info.name="$REPO:$VER"
+LABEL info.date="$DATE"
+
+ENV INFO_DATE=$DATE INFO_REPO=$REPO INFO_VER=$VER INFO_FROM=$FROM
+ENV PATH /usr/local/lua-$VER/bin:$PATH
+
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+RUN set -eux;\
+  cd /usr/local;\
+  curl $SRC_OPT $SRC_URI/sw/oss/lua/bin/lua-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
+  ln -snfv lua-$VER lua;\
+  chown -R root:root lua-$VER;\
+  ls -l /usr/local;\
+  lua -v;
+
+RUN set -eux;\
+ (echo "info.date = $DATE";\
+  echo "info.name = $REPO:$VER";\
+  echo "info.from = $FROM";\
+ ) > /version.d/version-$REPO.txt;

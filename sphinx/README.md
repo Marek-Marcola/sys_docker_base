@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-sphinx-dcp-platform
+    # cat /usr/local/etc/cman.d/c-sphinx-dcp-platform
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/sphinx:$V}
     WDIR=/home/work/doc_dcp_platform

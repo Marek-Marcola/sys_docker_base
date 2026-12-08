@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -23,7 +23,7 @@ RUN set -eux;\
   cd /usr/local;\
   mkdir -pv go2rtc-$VER;\
   ln -snfv go2rtc-$VER go2rtc;\
-  curl $DOPT -o go2rtc/go2rtc $DURL/sw/opensource/go2rtc/bin/go2rtc_linux_amd64_$VER;\
+  curl $SRC_OPT -o go2rtc/go2rtc $SRC_URI/sw/oss/go2rtc/bin/go2rtc_linux_amd64_$VER;\
   chown -R root:root go2rtc-$VER;\
   chmod a+x go2rtc/go2rtc;\
   mkdir -pv etc/go2rtc;\

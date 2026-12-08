@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-go2rtc-dc1
+    # cat /usr/local/etc/cman.d/c-go2rtc-dc1
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/go2rtc:$V}
     OPTS=(

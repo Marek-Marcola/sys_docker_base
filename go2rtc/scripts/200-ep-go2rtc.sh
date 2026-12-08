@@ -6,7 +6,7 @@ echo "env config:"
 echo "    GO2RTC_CONF = $GO2RTC_CONF"
 echo
 
-if [ ! -d "$GO2RTC_CONF" ]; then
+if [[ ! -d $GO2RTC_CONF ]]; then
   echo "E: no config directory: $GO2RTC_CONF"
   exit 1
 fi

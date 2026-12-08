@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -29,22 +29,22 @@ RUN set -eux;\
   groupadd -g 911 slurm;\
   useradd -r -u 911 -g 911 -m -s /bin/bash slurm;\
   cd /usr/local;\
-  V=$(curl -s $DURL/sw/opensource/libjwt/bin/version.txt | grep ^libjwt: | awk '{print $2}');\
-  curl $DOPT $DURL/sw/opensource/libjwt/bin/libjwt-$V-$OSN-$OSA.tar.gz | tar xzf -;\
+  V=$(curl -s $SRC_URI/sw/oss/libjwt/bin/version.txt | grep ^libjwt: | awk '{print $2}');\
+  curl $SRC_OPT $SRC_URI/sw/oss/libjwt/bin/libjwt-$V-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv libjwt-$V libjwt;\
   echo "info.vers = libjwt/$V" >> /tmp/vers.txt;\
-  V=$(curl -s $DURL/sw/opensource/hdf5/bin/version.txt | grep ^hdf5-$REPO-$VER: | awk '{print $2}');\
-  curl $DOPT $DURL/sw/opensource/hdf5/bin/hdf5-$V-$OSN-$OSA.tar.gz | tar xzf -;\
+  V=$(curl -s $SRC_URI/sw/oss/hdf5/bin/version.txt | grep ^hdf5-$REPO-$VER: | awk '{print $2}');\
+  curl $SRC_OPT $SRC_URI/sw/oss/hdf5/bin/hdf5-$V-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv hdf5-$V hdf5;\
   echo "info.vers = hdf5/$V" >> /tmp/vers.txt;\
-  curl $DOPT $DURL/sw/opensource/slurm/bin/slurm-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
+  curl $SRC_OPT $SRC_URI/sw/oss/slurm/bin/slurm-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv slurm-$VER slurm;\
   chown -R root:root slurm-$VER;\
   mkdir -pv /usr/local/etc/slurm /var/opt/slurm /var/log/slurm;\
   chown -R slurm:slurm /var/opt/slurm /var/log/slurm;\
   chmod u+s /usr/sbin/ether-wake;\
   S=zlocal-slurm.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/101363-hpc_slurm/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/101363-hpc_slurm/files/$S || echo Script $S not available;\
   ls -l /usr/local;\
   slurmd -V;\
   slurmrestd -V;

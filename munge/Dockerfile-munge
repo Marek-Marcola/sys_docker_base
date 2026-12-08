@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -22,7 +22,7 @@ RUN set -eux;\
   groupadd -g 910 munge;\
   useradd -u 910 -g 910 -m -s /bin/bash munge;\
   cd /usr/local;\
-  curl $DOPT $DURL/sw/opensource/munge/bin/munge-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
+  curl $SRC_OPT $SRC_URI/sw/oss/munge/bin/munge-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv munge-$VER munge;\
   chown -R root:root munge-$VER;\
   mkdir -pv etc/munge;\

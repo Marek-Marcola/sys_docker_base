@@ -10,7 +10,7 @@ echo "    SNMP_EXPORTER_CONF = $SNMP_EXPORTER_CONF"
 echo "    SNMP_EXPORTER_OPTS = $SNMP_EXPORTER_OPTS"
 echo
 
-if [ ! -f $SNMP_EXPORTER_CONF ]; then
+if [[ ! -f $SNMP_EXPORTER_CONF ]]; then
   echo "E: no config file: $SNMP_EXPORTER_CONF"
   exit 1
 fi
@@ -18,4 +18,4 @@ fi
 set -x
 snmp_exporter --version
 exec setpriv --reuid=666 --regid=666 --groups=666 --no-new-privs \
-  snmp_exporter --config.file=$SNMP_EXPORTER_CONF $SNMP_EXPORTER_OPTS
+  snmp_exporter --config.file="$SNMP_EXPORTER_CONF" $SNMP_EXPORTER_OPTS

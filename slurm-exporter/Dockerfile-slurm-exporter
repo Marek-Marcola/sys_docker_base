@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -21,7 +21,7 @@ RUN set -eux;\
   cd /usr/local;\
   mkdir -pv slurm-exporter-$VER;\
   ln -snfv slurm-exporter-$VER slurm-exporter;\
-  curl $DOPT -o slurm-exporter/slurm-exporter $DURL/sw/opensource/prometheus/bin/slurm-exporter_${VER}_linux_amd64;\
+  curl $SRC_OPT -o slurm-exporter/slurm-exporter $SRC_URI/sw/oss/prometheus/bin/slurm-exporter_${VER}_linux_amd64;\
   chown -R root:root slurm-exporter-$VER;\
   chmod a+x slurm-exporter/slurm-exporter;\
   slurm-exporter --version || true;

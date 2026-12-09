@@ -13,15 +13,15 @@ LABEL info.name="$REPO:$VER"
 LABEL info.date="$DATE"
 
 ENV INFO_DATE=$DATE INFO_REPO=$REPO INFO_VER=$VER INFO_FROM=$FROM
-ENV PATH /usr/local/ruby-$VER/bin:$PATH
+ENV PATH /opt/local/ruby-$VER/bin:$PATH
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN set -eux;\
-  cd /usr/local;\
+  cd /opt/local;\
   curl $SRC_OPT $SRC_URI/sw/oss/ruby/bin/ruby-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv ruby-$VER ruby;\
-  ls -l /usr/local;\
+  ls -l /opt/local;\
   ruby -v;
 
 RUN set -eux;\

@@ -8,7 +8,7 @@ echo "    RTSP2WS_CONF = $RTSP2WS_CONF"
 echo "    RTSP2WS_OPTS = $RTSP2WS_OPTS"
 echo
 
-if [ ! -f $RTSP2WS_CONF ]; then
+if [[ ! -f $RTSP2WS_CONF ]]; then
   echo "E: no config file: $RTSP2WS_CONF"
   exit 1
 fi
@@ -17,4 +17,4 @@ set -x
 cd /usr/local/rtsp2ws/share/rtsp2ws
 rtsp2ws --version
 exec setpriv --reuid=666 --regid=666 --clear-groups --no-new-privs \
-  rtsp2ws -C $RTSP2WS_CONF $RTSP2WS_OPTS
+  rtsp2ws -C "$RTSP2WS_CONF" $RTSP2WS_OPTS

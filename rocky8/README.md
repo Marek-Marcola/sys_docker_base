@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-rocky8
+    # cat /usr/local/etc/cman.d/c-rocky8
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/rocky8:$V}
     WDIR=/tmp

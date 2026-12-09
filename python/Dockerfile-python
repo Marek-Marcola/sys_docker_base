@@ -22,6 +22,7 @@ RUN set -eux;\
   curl $SRC_OPT $SRC_URI/sw/oss/python/bin/python-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv python-$VER python;\
   chown -R root:root python-$VER;\
+  ls -l /opt/local;\
   python3 --version;
 
 RUN set -eux;\

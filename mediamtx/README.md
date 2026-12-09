@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-mediamtx-p111
+    # cat /usr/local/etc/cman.d/c-mediamtx-p111
     : ${V:=m.m.p}
     : ${I:=scr.dc.local:5443/is/mediamtx:$V}
     OPTS=(

@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -18,7 +18,7 @@ ENV PATH /usr/local/mediamtx-$VER:$PATH
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN set -eux;\
-  if expr match $OSN debian; then\
+  if expr "$OSN" : debian; then\
     export DEBIAN_FRONTEND=noninteractive;\
     apt-get update;\
     apt-get -yqq --no-install-recommends --no-install-suggests install ffmpeg;\
@@ -30,7 +30,7 @@ RUN set -eux;\
   cd /usr/local;\
   mkdir -pv mediamtx-$VER;\
   ln -snfv mediamtx-$VER mediamtx;\
-  curl $DOPT $DURL/sw/opensource/mediamtx/bin/mediamtx_v${VER}_linux_amd64.tar.gz | tar xvzf - -C mediamtx;\
+  curl $SRC_OPT $SRC_URI/sw/oss/mediamtx/bin/mediamtx_v${VER}_linux_amd64.tar.gz | tar xvzf - -C mediamtx;\
   chown -R root:root mediamtx-$VER;\
   mkdir -pv etc/mediamtx;\
   ln -snfv /usr/local/mediamtx/mediamtx.yml /usr/local/etc/mediamtx/mediamtx.yml;\

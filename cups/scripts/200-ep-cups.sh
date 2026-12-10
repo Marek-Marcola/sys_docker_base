@@ -10,12 +10,12 @@ echo "    CUPS_CONF = $CUPS_CONF"
 echo "    CUPS_FILE = $CUPS_FILE"
 echo
 
-if [ ! -f $CUPS_CONF ]; then
+if [[ ! -f $CUPS_CONF ]]; then
   echo "E: no config file: $CUPS_CONF"
   exit 1
 fi
 
-if [ ! -f $CUPS_FILE ]; then
+if [[ ! -f $CUPS_FILE ]]; then
   echo "E: no config file: $CUPS_FILE"
   exit 1
 fi
@@ -23,5 +23,5 @@ fi
 set -x
 mkdir -pv /run/cups
 cups-config --version
-cupsd -t -c $CUPS_CONF -s $CUPS_FILE
-exec cupsd -f -c $CUPS_CONF -s $CUPS_FILE
+cupsd -t -c "$CUPS_CONF" -s "$CUPS_FILE"
+exec cupsd -f -c "$CUPS_CONF" -s "$CUPS_FILE"

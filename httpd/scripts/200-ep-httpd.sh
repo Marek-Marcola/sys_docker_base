@@ -10,13 +10,13 @@ echo "    HTTPD_CONF = $HTTPD_CONF"
 echo "    HTTPD_MODE = $HTTPD_MODE"
 echo
 
-if [ "$HTTPD_MODE" = "oos" ]; then
+if [[ "$HTTPD_MODE" == "oos" ]]; then
   echo "I: operation mode: out-of-service"
   set -x
   exec -a '[httpd-mode-oos]' sleep 666d
 fi
 
-if [ ! -f $HTTPD_CONF ]; then
+if [[ ! -f $HTTPD_CONF ]]; then
   echo "E: no config file: $HTTPD_CONF"
   exit 1
 fi
@@ -26,4 +26,4 @@ umask 002
 chmod a+w /dev/std*
 httpd -v
 httpd -V
-exec httpd -f $HTTPD_CONF -DFOREGROUND
+exec httpd -f "$HTTPD_CONF" -DFOREGROUND

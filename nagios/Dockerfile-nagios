@@ -27,7 +27,7 @@ RUN set -eux;\
     rm -rf /var/lib/apt/lists;\
   fi;\
   if expr "$OSN" : centos; then\
-    yum install boost-system libtool-ltdl -y;\
+    yum install -y boost-system libtool-ltdl;\
     yum clean all;\
   fi;\
   groupadd -g 477 nagios;\
@@ -36,18 +36,18 @@ RUN set -eux;\
   usermod -a -G nagcmd nagios;\
   usermod -a -G nagcmd,nagios none;\
   cd /usr/local;\
-  curl $SRC_OPT $SRC_URI/sw/opensource/nagios/bin/nagios-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
+  curl $SRC_OPT $SRC_URI/sw/oss/nagios/bin/nagios-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv nagios-$VER nagios;\
-  V=$(curl $SRC_OPT $SRC_URI/sw/opensource/nagios/bin/version.txt | grep ^nagios-plugins: | awk '{print $2}');\
-  curl $SRC_OPT $SRC_URI/sw/opensource/nagios/bin/nagios-plugins-$V-$OSN-$OSA.tar.gz | tar xzf -;\
+  V=$(curl $SRC_OPT $SRC_URI/sw/oss/nagios/bin/version.txt | grep ^nagios-plugins: | awk '{print $2}');\
+  curl $SRC_OPT $SRC_URI/sw/oss/nagios/bin/nagios-plugins-$V-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv nagios-plugins-$V nagios-plugins;\
   echo "info.vers = nagios-plugins/$V" >> /tmp/vers.txt;\
-  V=$(curl $SRC_OPT $SRC_URI/sw/opensource/nagios/bin/version.txt | grep ^nagios-nrpe: | awk '{print $2}');\
-  curl $SRC_OPT $SRC_URI/sw/opensource/nagios/bin/nagios-nrpe-$V-$OSN-$OSA.tar.gz | tar xzf -;\
+  V=$(curl $SRC_OPT $SRC_URI/sw/oss/nagios/bin/version.txt | grep ^nagios-nrpe: | awk '{print $2}');\
+  curl $SRC_OPT $SRC_URI/sw/oss/nagios/bin/nagios-nrpe-$V-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv nagios-nrpe-$V nagios-nrpe;\
   echo "info.vers = nagios-nrpe/$V" >> /tmp/vers.txt;\
-  V=$(curl $SRC_OPT $SRC_URI/sw/opensource/mk-livestatus/bin/version.txt | grep ^mk-livestatus: | awk '{print $2}');\
-  curl $SRC_OPT $SRC_URI/sw/opensource/mk-livestatus/bin/mk-livestatus-$V-$OSN-$OSA.tar.gz | tar xzf -;\
+  V=$(curl $SRC_OPT $SRC_URI/sw/oss/mk-livestatus/bin/version.txt | grep ^mk-livestatus: | awk '{print $2}');\
+  curl $SRC_OPT $SRC_URI/sw/oss/mk-livestatus/bin/mk-livestatus-$V-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv mk-livestatus-$V mk-livestatus;\
   echo "info.vers = mk-livestatus/$V" >> /tmp/vers.txt;\
   mkdir -pv /usr/local/etc/nagios/local /usr/local/etc/nagios/objects;\

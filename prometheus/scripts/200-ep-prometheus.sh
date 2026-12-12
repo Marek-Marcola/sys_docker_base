@@ -10,11 +10,11 @@ echo "    PROMETHEUS_CONF = $PROMETHEUS_CONF"
 echo "    PROMETHEUS_OPTS = $PROMETHEUS_OPTS"
 echo
 
-if [ ! -f $PROMETHEUS_CONF ]; then
+if [[ ! -f $PROMETHEUS_CONF ]]; then
   echo "E: no config file: $PROMETHEUS_CONF"
   exit 1
 fi
 
 set -x
 prometheus --version
-exec prometheus --config.file=$PROMETHEUS_CONF $PROMETHEUS_OPTS
+exec prometheus --config.file="$PROMETHEUS_CONF" $PROMETHEUS_OPTS

@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-chartmuseum-scm
+    # cat /usr/local/etc/cman.d/c-chartmuseum-scm
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/chartmuseum:$V}
     OPTS=(

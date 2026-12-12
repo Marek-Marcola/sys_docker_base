@@ -10,11 +10,11 @@ echo "    MONGO_CONF = $MONGO_CONF"
 echo "    MONGO_OPTS = $MONGO_OPTS"
 echo
 
-if [ ! -f $MONGO_CONF ]; then
+if [[ ! -f $MONGO_CONF ]]; then
   echo "E: no config file: $MONGO_CONF"
   exit 1
 fi
 
 set -x
 exec setpriv --reuid=980 --regid=980 --clear-groups --no-new-privs \
-  mongod -f $MONGO_CONF $MONGO_OPTS
+  mongod -f "$MONGO_CONF" $MONGO_OPTS

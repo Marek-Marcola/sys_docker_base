@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -23,11 +23,11 @@ RUN set -eux;\
   cd /usr/local;\
   mkdir -pv mongodb-$VER;\
   ln -snfv mongodb-$VER mongodb;\
-  curl $DOPT $DURL/sw/opensource/mongodb/bin/mongodb-linux-x86_64-rhel70-$VER.tgz | tar xzf - --strip-components=1 -C mongodb;\
+  curl $SRC_OPT $SRC_URI/sw/oss/mongodb/bin/mongodb-linux-x86_64-rhel70-$VER.tgz | tar xzf - --strip-components=1 -C mongodb;\
   mkdir -pv /var/opt/mongo /var/log/mongo;\
   chown mongod:mongod /var/opt/mongo /var/log/mongo;\
   S=zlocal-mongo.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/101280-mongodb/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/101280-mongodb/files/$S || echo Script $S not available;\
   mongod --version;
 
 RUN set -eux;\

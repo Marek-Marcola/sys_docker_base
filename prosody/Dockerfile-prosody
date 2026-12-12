@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -29,10 +29,10 @@ RUN set -eux;\
   groupadd -g 821 prosody;\
   useradd -u 821 -g 821 -c "Prosody XMPP server" -m -s /bin/bash prosody;\
   cd /usr/local;\
-  curl $DOPT $DURL/sw/opensource/prosody/bin/prosody-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
+  curl $SRC_OPT $SRC_URI/sw/oss/prosody/bin/prosody-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv prosody-$VER prosody;\
   mkdir -pv prosody-modules;\
-  curl $DOPT $DURL/sw/opensource/prosody-modules/bin/prosody-modules.tar.gz | tar xzf - --strip-components=1 -C prosody-modules;\
+  curl $SRC_OPT $SRC_URI/sw/oss/prosody-modules/bin/prosody-modules.tar.gz | tar xzf - --strip-components=1 -C prosody-modules;\
   ln -snfv /usr/local/prosody-modules/mod_auth_ldap2/mod_auth_ldap2.lua /usr/local/prosody/lib/prosody/modules;\
   ln -snfv /usr/local/prosody-modules/mod_lib_ldap/ldap.lib.lua /usr/local/prosody/lib/prosody/modules;\
   ln -snfv /usr/local/prosody-modules/mod_storage_ldap/mod_storage_ldap.lua /usr/local/prosody/lib/prosody/modules;\

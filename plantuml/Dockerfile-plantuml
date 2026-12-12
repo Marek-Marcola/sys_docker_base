@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -19,18 +19,18 @@ COPY config/context.xml /var/opt/tomcat/conf/
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN set -eux;\
-  if expr match $OSN debian; then\
+  if expr "$OSN" : debian; then\
     export DEBIAN_FRONTEND=noninteractive;\
     apt-get update;\
     apt-get -yqq install graphviz;\
     apt-get clean;\
     rm -rf /var/lib/apt/lists;\
   fi;\
-  if expr match $OSN centos; then\
+  if expr "$OSN" : centos; then\
     yum -y install graphviz;\
     yum clean all;\
   fi;\
-  curl $DOPT -o /as-apps/plantuml.war $DURL/sw/oss/plantuml/war/plantuml-$VER.war;
+  curl $SRC_OPT -o /as-apps/plantuml.war $SRC_URI/sw/oss/plantuml/war/plantuml-$VER.war;
 
 RUN set -eux;\
  (echo "info.date = $DATE";\

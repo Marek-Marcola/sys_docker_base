@@ -10,13 +10,13 @@ echo "    UNBOUND_CONF = $UNBOUND_CONF"
 echo "    UNBOUND_MODE = $UNBOUND_MODE"
 echo
 
-if [ "$UNBOUND_MODE" = "oos" ]; then
+if [[ "$UNBOUND_MODE" = "oos" ]]; then
   echo "I: operation mode: out-of-service"
   set -x
   exec -a '[unbound-mode-oos]' sleep 666d
 fi
 
-if [ ! -f "$UNBOUND_CONF" ]; then
+if [[ ! -f $UNBOUND_CONF ]]; then
   echo "E: no config file: $UNBOUND_CONF"
   exit 1
 fi

@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -23,7 +23,7 @@ RUN set -eux;\
   cd /usr/local;\
   mkdir -pv jetty-$VER;\
   ln -snfv jetty-$VER jetty;\
-  curl $DOPT $DURL/sw/oss/jetty/bin/jetty-home-$VER.tar.gz | tar xzf - --strip-components=1 -C jetty;\
+  curl $SRC_OPT $SRC_URI/sw/oss/jetty/bin/jetty-home-$VER.tar.gz | tar xzf - --strip-components=1 -C jetty;\
   chown -R root:jetty jetty-$VER;
 
 RUN set -eux;\

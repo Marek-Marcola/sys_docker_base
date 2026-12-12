@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -25,7 +25,7 @@ RUN set -eux;\
   cd /usr/local;\
   mkdir -pv registry-$VER;\
   ln -snfv registry-$VER registry;\
-  curl $DOPT $DURL/sw/opensource/registry/bin/registry_${VER}_linux_amd64.tar.gz | tar xzf - -C registry;\
+  curl $SRC_OPT $SRC_URI/sw/oss/registry/bin/registry_${VER}_linux_amd64.tar.gz | tar xzf - -C registry;\
   chown -R root:root registry-$VER;\
   mkdir -pv etc/registry;\
   mkdir -pv /var/opt/registry;\

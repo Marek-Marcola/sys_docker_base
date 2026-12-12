@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-registry-scr
+    # cat /usr/local/etc/cman.d/c-registry-scr
     : ${V:=x.y.z}
     : ${I:=is/registry:$V}
     OPTS=(
@@ -27,7 +27,7 @@ cman env:
      "install -m 755 -o none -g none -v -d /var/opt/$APN/$A"
     )
 
-    # cat /usr/local/etc/cman.d/ap-registry-dcr
+    # cat /usr/local/etc/cman.d/c-registry-dcr
     : ${V:=x.y.z}
     : ${I:=is/registry:$V}
     OPTS=(
@@ -43,7 +43,7 @@ cman env:
      "install -m 755 -o none -g none -v -d /var/opt/$APN/$A"
     )
 
-    # cat /usr/local/etc/cman.d/ap-registry-kcr
+    # cat /usr/local/etc/cman.d/c-registry-kcr
     : ${V:=x.y.z}
     : ${I:=is/registry:$V}
     OPTS=(

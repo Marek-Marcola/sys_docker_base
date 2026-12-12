@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -25,7 +25,7 @@ RUN set -eux;\
   cd /usr/local;\
   mkdir -pv rocketchat-$VER;\
   ln -snfv rocketchat-$VER rocketchat;\
-  curl $DOPT $DURL/sw/opensource/rocketchat/bin/rocketchat-$VER.tgz | tar xzf - --strip-components=1 -C rocketchat;\
+  curl $SRC_OPT $SRC_URI/sw/oss/rocketchat/bin/rocketchat-$VER.tgz | tar xzf - --strip-components=1 -C rocketchat;\
   cd rocketchat/programs/server;\
   npm install semver;\
   npm install;\

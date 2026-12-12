@@ -5,7 +5,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-prometheus-dc1
+    # cat /usr/local/etc/cman.d/c-prometheus-dc1
     PROMETHEUS_OPTS="
     --storage.tsdb.path=/var/opt/prometheus/data
     --storage.tsdb.retention.time=30d
@@ -17,7 +17,7 @@ cman env:
     --log.level=debug
     "
 
-    : ${V:=m.m.p}
+    : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/prometheus:$V}
     OPTS=(
     --publish $(ipa brsvc1):9090:9090

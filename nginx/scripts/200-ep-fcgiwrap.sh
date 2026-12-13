@@ -9,4 +9,4 @@ echo "    FCGIWRAP_SOCKET  = $FCGIWRAP_SOCKET "
 echo
 
 set -x
-exec fcgiwrap -s $FCGIWRAP_SOCKET -c $FCGIWRAP_PREFORK
+exec fcgiwrap -s "$FCGIWRAP_SOCKET" -c "$FCGIWRAP_PREFORK"

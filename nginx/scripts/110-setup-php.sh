@@ -7,7 +7,7 @@ echo "env config:"
 echo "    NGINX_PHP            = $NGINX_PHP"
 echo "    NGINX_PHP_UPLOAD_MAX = $NGINX_PHP_UPLOAD_MAX"
 
-if [ "$NGINX_PHP" = "yes" -o "$NGINX_PHP" = "1" ]; then
+if [[ "$NGINX_PHP" = "yes" ]] || [[ "$NGINX_PHP" = "1" ]]; then
   echo
   set -x
   mv -v /usr/local/etc/supervisord.d/supervisord-php-fpm.conf.disabled /usr/local/etc/supervisord.d/supervisord-php-fpm.conf

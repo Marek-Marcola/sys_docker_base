@@ -16,20 +16,20 @@ echo "env config init:"
 echo "    NGINX_INIT = $NGINX_INIT"
 echo
 
-if [ "$NGINX_MODE" = "oos" ]; then
+if [[ "$NGINX_MODE" = "oos" ]]; then
   echo "I: operation mode: out-of-service"
   set -x
   exec -a '[nginx-mode-oos]' sleep 666d
 fi
 
 if [[ "$NGINX_INIT" == "yes" ]] || [[ "$NGINX_INIT" == "1" ]]; then
-  if [ ! -d $NGINX_DATA/conf ]; then
+  if [[ ! -d $NGINX_DATA/conf ]]; then
     set -x
-    mkdir -pv $NGINX_DATA
-    cd $NGINX_DATA
+    mkdir -pv "$NGINX_DATA"
+    cd "$NGINX_DATA"
     mkdir -v conf html logs temp
     chown none:none logs temp
-    cp -rv /usr/local/nginx/conf/* conf
+    cp -Rv /usr/local/nginx/conf/* conf
     echo nginx-$INFO_VER/$NGINX_ID > html/index.html
     echo "<?php phpinfo(); ?>" > html/info.php
     { set +ex; } 2>/dev/null
@@ -39,7 +39,7 @@ if [[ "$NGINX_INIT" == "yes" ]] || [[ "$NGINX_INIT" == "1" ]]; then
   echo
 fi
 
-if [ -n "$NGINX_GROUPS" ]; then
+if [[ -n $NGINX_GROUPS ]]; then
   for g in $(echo $NGINX_GROUPS|sed 's/,/ /g'); do
     GNAME=$(echo $g|awk -F/ '{print $1}')
     GID=$(echo $g|awk -F/ '{print $2}')
@@ -50,7 +50,7 @@ if [ -n "$NGINX_GROUPS" ]; then
   done
 fi
 
-if [ ! -d $NGINX_DATA ]; then
+if [[ ! -d $NGINX_DATA ]]; then
   echo "E: no data directory: $NGINX_DATA"
   exit 1
 fi
@@ -58,4 +58,4 @@ fi
 set -x
 umask 002
 nginx -v
-exec nginx -p $NGINX_DATA -g 'daemon off;'
+exec nginx -p "$NGINX_DATA" -g 'daemon off;'

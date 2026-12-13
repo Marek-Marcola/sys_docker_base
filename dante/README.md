@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-dante-dc1
+    # cat /usr/local/etc/cman.d/c-dante-dc1
     : ${V:=x.y.z}
     : ${I:=scr.dc.local/is/dante:$V}
     OPTS=(

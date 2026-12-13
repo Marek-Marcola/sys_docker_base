@@ -12,17 +12,17 @@ echo "    DANTE_DEBUG = $DANTE_DEBUG"
 echo "    DANTE_MODE  = $DANTE_MODE"
 echo
 
-if [ "$DANTE_MODE" = "oos" ]; then
+if [[ "$DANTE_MODE" = "oos" ]]; then
   echo "I: operation mode: out-of-service"
   set -x
   exec -a '[dante-mode-oos]' sleep 666d
 fi
 
-if [ ! -f $DANTE_CONF ]; then
+if [[ ! -f $DANTE_CONF ]]; then
   echo "E: no config file: $DANTE_CONF"
   exit 1
 fi
 
 set -x
 sockd -v
-exec sockd -f $DANTE_CONF -d $DANTE_DEBUG
+exec sockd -f "$DANTE_CONF" -d $DANTE_DEBUG

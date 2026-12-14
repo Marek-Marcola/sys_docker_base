@@ -12,19 +12,19 @@ echo "    RSYSLOG_OPTS = $RSYSLOG_OPTS"
 echo "    RSYSLOG_MODE = $RSYSLOG_MODE"
 echo
 
-if [ "$RSYSLOG_MODE" = "oos" ]; then
+if [[ "$RSYSLOG_MODE" = "oos" ]]; then
   echo "I: operation mode: out-of-service"
   set -x
   exec -a '[rsyslog-mode-oos]' sleep 666d
 fi
 
-if [ ! -f $RSYSLOG_CONF ]; then
+if [[ ! -f $RSYSLOG_CONF ]]; then
   echo "E: no config file: $RSYSLOG_CONF"
   exit 1
 fi
 
 set -x
 rsyslogd -v
-rsyslogd -N1 -f $RSYSLOG_CONF
+rsyslogd -N1 -f "$RSYSLOG_CONF"
 exec setpriv --reuid=666 --regid=666 --clear-groups --no-new-privs \
-  rsyslogd -n -f $RSYSLOG_CONF $RSYSLOG_OPTS
+  rsyslogd -n -f "$RSYSLOG_CONF" $RSYSLOG_OPTS

@@ -8,13 +8,13 @@ echo "    REDMINE_SUBURI = $REDMINE_SUBURI"
 echo "    REDMINE_MODE   = $REDMINE_MODE"
 echo
 
-if [ "$REDMINE_MODE" = "oos" ]; then
+if [[ "$REDMINE_MODE" = "oos" ]]; then
   echo "I: operation mode: out-of-service"
   set -x
   exec -a '[redmine-mode-oos]' sleep 666d
 fi
 
-if [ ! -d /var/opt/redmine/files ]; then
+if [[ ! -d /var/opt/redmine/files ]]; then
   set -x
   mkdir -pv /var/opt/redmine/{files,log,tmp/pdf,public/plugin_assets}
   chown -R redmine:redmine /var/opt/redmine/{files,log,tmp,public}
@@ -22,7 +22,7 @@ if [ ! -d /var/opt/redmine/files ]; then
   { set +ex; } 2>/dev/null
 fi
 
-if [ -n $REDMINE_SUBURI ]; then
+if [[ -n $REDMINE_SUBURI ]]; then
   echo "Redmine::Utils::relative_url_root = \"$REDMINE_SUBURI\"" >> /usr/local/redmine/config/environment.rb;
 fi
 

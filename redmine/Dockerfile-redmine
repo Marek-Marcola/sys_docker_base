@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -26,7 +26,7 @@ RUN set -eux;\
     apt-get -yqq --no-install-recommends install libssl-dev libgmp-dev libpq-dev;\
     apt-get -yqq --no-install-recommends install libyaml-dev;\
     apt-get clean;\
-    rm -rf /var/lib/apt/lists/*;\
+    rm -rf /var/lib/apt/lists;\
   fi;\
   if expr match $OSN centos; then\
     yum -y install ImageMagick ImageMagick-devel;\
@@ -38,7 +38,7 @@ RUN set -eux;\
   groupadd -g 300 redmine;\
   useradd -r -u 300 -g 300 -m -s /bin/bash redmine;\
   cd /usr/local;\
-  curl $DOPT $DURL/sw/opensource/redmine/redmine-$VER.tar.gz | tar xzf -;\
+  curl $SRC_OPT $SRC_URI/sw/oss/redmine/redmine-$VER.tar.gz | tar xzf -;\
   ln -snfv redmine-$VER redmine;\
   chown -R root:root redmine-$VER;\
   ls -l /usr/local;

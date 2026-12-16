@@ -5,7 +5,7 @@
 [[ -z $SURICATA_OPTS ]] && SURICATA_OPTS=""
 [[ -z $SURICATA_MODE ]] && SURICATA_MODE="active"
 
-SURICATA_OPTS=$(echo $SURICATA_OPTS|sed 's/__/ /g')
+SURICATA_OPTS=${SURICATA_OPTS//__/ }
 
 echo "env config:"
 echo "    SURICATA_ID   = $SURICATA_ID"
@@ -14,7 +14,7 @@ echo "    SURICATA_OPTS = $SURICATA_OPTS"
 echo "    SURICATA_MODE = $SURICATA_MODE"
 echo
 
-if [ "$SURICATA_MODE" = "oos" ]; then
+if [[ "$SURICATA_MODE" == "oos" ]]; then
   echo "I: operation mode: out-of-service"
   set -x
   exec -a '[suricata-mode-oos]' sleep 666d

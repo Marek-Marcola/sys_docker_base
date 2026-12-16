@@ -11,11 +11,11 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-openfortivpn-dc1
+    # cat /usr/local/etc/cman.d/c-openfortivpn-dc1
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/openfortivpn:$V}
     OPTS=(
-    --network host
+    --net host
     --device /dev/ppp
     --volume /usr/local/etc/$A:/usr/local/etc/$APN
     --privileged

@@ -15,11 +15,11 @@ echo "    OPENFORTIVPN_PROXY = $OPENFORTIVPN_PROXY"
 echo "    https_proxy        = $https_proxy"
 echo
 
-if [ ! -f $OPENFORTIVPN_CONF ]; then
+if [[ ! -f $OPENFORTIVPN_CONF ]]; then
   echo "E: no config file: $OPENFORTIVPN_CONF"
   exit 1
 fi
 
 set -x
 openfortivpn --version
-exec openfortivpn -c $OPENFORTIVPN_CONF
+exec openfortivpn -c "$OPENFORTIVPN_CONF"

@@ -28,7 +28,7 @@ RUN set -eux;\
   cd /usr/local;\
   mkdir -pv podman-exporter-$VER;\
   ln -snfv podman-exporter-$VER podman-exporter;\
-  curl $SRC_OPT $SRC_URI/sw/opensource/prometheus/bin/podman-exporter-$VER-$OSN-$OSA.tar.gz | tar xvzf - --strip-components=1 -C podman-exporter;\
+  curl $SRC_OPT $SRC_URI/sw/oss/prometheus/bin/podman-exporter-$VER-$OSN-$OSA.tar.gz | tar xvzf - --strip-components=1 -C podman-exporter;\
   chown -R root:root podman-exporter-$VER;\
   podman-exporter --version || true;
 

@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -25,16 +25,16 @@ RUN set -eux;\
     apt-get -yqq install e2fsprogs libssl-dev;\
     apt-get -yqq install file;\
     apt-get clean;\
-    rm -rf /var/lib/apt/lists/*;\
+    rm -rf /var/lib/apt/lists;\
   fi;\
   cd /usr/local;\
-  V=$(curl $DOPT $DURL/sw/opensource/git-repo/src/version.txt | grep ^git-repo: | awk '{print $2}');\
-  curl $DOPT $DURL/sw/opensource/git-repo/src/git-repo-$V.tar.gz | tar xzf -;\
+  V=$(curl $SRC_OPT $SRC_URI/sw/oss/git-repo/src/version.txt | grep ^git-repo: | awk '{print $2}');\
+  curl $SRC_OPT $SRC_URI/sw/oss/git-repo/src/git-repo-$V.tar.gz | tar xzf -;\
   ln -snfv git-repo-$V git-repo;\
   echo "info.vers = git-repo/$V" >> /tmp/vers.txt;\
   cd /usr/local;\
-  V=$(curl $DOPT $DURL/sw/opensource/android-sdk/bin/version.txt | grep ^platform-tools: | awk '{print $2}');\
-  curl $DOPT -o /tmp/f.zip $DURL/sw/opensource/android-sdk/bin/platform-tools_r$V-linux.zip;\
+  V=$(curl $SRC_OPT $SRC_URI/sw/oss/android-sdk/bin/version.txt | grep ^platform-tools: | awk '{print $2}');\
+  curl $SRC_OPT -o /tmp/f.zip $SRC_URI/sw/oss/android-sdk/bin/platform-tools_r$V-linux.zip;\
   mkdir -pv android-platform-tools-$V;\
   ln -snfv android-platform-tools-$V android-platform-tools;\
   unzip -d android-platform-tools /tmp/f.zip;\
@@ -47,11 +47,11 @@ RUN set -eux;\
   V=$(adevtool version|awk '{print $1}');\
   echo "info.vers = $V" >> /tmp/vers.txt;\
   S=zlocal-git.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/101523-scm_git/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/101523-scm_git/files/$S || echo Script $S not available;\
   S=zlocal-repo.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/101524-scm_repo/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/101524-scm_repo/files/$S || echo Script $S not available;\
   S=zlocal-gos.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/004821-grapheneos_build/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/004821-grapheneos_build/files/$S || echo Script $S not available;\
   cat /etc/os-release;\
   repo --version;\
   adb version;\

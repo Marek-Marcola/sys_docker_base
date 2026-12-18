@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-osdev-sync-aosp
+    # cat /usr/local/etc/cman.d/c-osdev-sync-aosp
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/osdev:$V}
     OPTS=(
@@ -20,7 +20,7 @@ cman env:
     --workdir /sw/android/aosp/aosp-mirror
     )
 
-    # cat /usr/local/etc/cman.d/ap-osdev-sync-gos
+    # cat /usr/local/etc/cman.d/c-osdev-sync-gos
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/osdev:$V}
     OPTS=(

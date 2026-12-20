@@ -6,8 +6,8 @@ ARG FROM
 ARG TYPE
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -21,7 +21,7 @@ RUN set -eux;\
   cd /usr/local;\
   mkdir -pv phpmyadmin-$VER;\
   ln -snfv phpmyadmin-$VER phpmyadmin;\
-  curl $DOPT $DURL/sw/opensource/phpmyadmin/phpMyAdmin-$VER-english.tar.gz | tar xzf - --strip-components=1 -C phpmyadmin;\
+  curl $SRC_OPT $SRC_URI/sw/oss/phpmyadmin/phpMyAdmin-$VER-english.tar.gz | tar xzf - --strip-components=1 -C phpmyadmin;\
   mkdir -pv /usr/local/etc/phpmyadmin;\
   touch /usr/local/etc/phpmyadmin/config.inc.php;\
   ln -snfv /usr/local/etc/phpmyadmin/config.inc.php phpmyadmin/;\

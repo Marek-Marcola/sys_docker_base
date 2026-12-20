@@ -5,7 +5,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-promtail-dc1
+    # cat /usr/local/etc/cman.d/c-promtail-dc1
     : ${V:=m.m.p}
     : ${I:=scr.dc.local:5443/is/promtail:$V}
     OPTS=(

@@ -10,11 +10,11 @@ echo "    PROMTAIL_CONF = $PROMTAIL_CONF"
 echo "    PROMTAIL_OPTS = $PROMTAIL_OPTS"
 echo
 
-if [ ! -f $PROMTAIL_CONF ]; then
+if [[ ! -f $PROMTAIL_CONF ]]; then
   echo "E: no config file: $PROMTAIL_CONF"
   exit 1
 fi
 
 set -x
 promtail --version
-exec promtail -config.file=$PROMTAIL_CONF $PROMTAIL_OPTS
+exec promtail -config.file="$PROMTAIL_CONF" $PROMTAIL_OPTS

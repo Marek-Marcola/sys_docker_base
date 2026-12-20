@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -21,11 +21,11 @@ RUN set -eux;\
   cd /usr/local;\
   mkdir -pv loki-$VER;\
   ln -snfv loki-$VER loki;\
-  curl $DOPT -o /tmp/f.zip $DURL/sw/opensource/loki/bin/loki-$VER-linux-amd64.zip;\
+  curl $SRC_OPT -o /tmp/f.zip $SRC_URI/sw/oss/loki/bin/loki-$VER-linux-amd64.zip;\
   unzip -d loki /tmp/f.zip;\
-  curl $DOPT -o /tmp/f.zip $DURL/sw/opensource/loki/bin/promtail-$VER-linux-amd64.zip;\
+  curl $SRC_OPT -o /tmp/f.zip $SRC_URI/sw/oss/loki/bin/promtail-$VER-linux-amd64.zip;\
   unzip -d loki /tmp/f.zip;\
-  curl $DOPT -o /tmp/f.zip $DURL/sw/opensource/loki/bin/logcli-$VER-linux-amd64.zip;\
+  curl $SRC_OPT -o /tmp/f.zip $SRC_URI/sw/oss/loki/bin/logcli-$VER-linux-amd64.zip;\
   unzip -d loki /tmp/f.zip;\
   rm -fv /tmp/f.zip;\
   chown -R root:root loki-$VER;\

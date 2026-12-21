@@ -5,9 +5,9 @@
 echo "env config:"
 echo "    FRR_BGPD = $FRR_BGPD"
 
-if [ "$FRR_BGPD" = "yes" -o "$FRR_BGPD" = "1" ]; then
+if [[ "$FRR_BGPD" == "yes" ]] || [[ "$FRR_BGPD" == "1" ]]; then
   echo
   set -x
-  mv -v /usr/local/etc/supervisord.d/supervisord-frr-bgpd.conf.disabled /usr/local/etc/supervisord.d/supervisord-frr-bgpd.conf
+  mv -v /usr/local/etc/supervisord.d/supervisord-frr-bgpd.conf{.disabled,}
   { set +ex; } 2>/dev/null
 fi

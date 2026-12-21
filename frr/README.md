@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-frr-p111
+    # cat /usr/local/etc/cman.d/c-frr-p111
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/frr:$V}
     OPTS=(
@@ -30,6 +30,6 @@ cman env:
     )
 
     # cat /usr/local/etc/cman.d/r
-    A=ap-frr-p111
+    A=c-frr-p111
     EXEC=1
     ARGS=r

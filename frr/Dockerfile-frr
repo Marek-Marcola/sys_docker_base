@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -20,23 +20,23 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN set -eux;\
   mv -v /cmd.d/190-ep-supervisord.sh.disabled /cmd.d/190-ep-supervisord.sh;\
-  if expr match $OSN debian; then\
+  if expr "$OSN" : debian; then\
     export DEBIAN_FRONTEND=noninteractive;\
     apt-get update;\
     apt-get -yqq --no-install-recommends install libjson-c5 libprotobuf-c1 libunwind-dev;\
     apt-get clean;\
-    rm -rf /var/lib/apt/lists/*;\
+    rm -rf /var/lib/apt/lists;\
   fi;\
   groupadd -g 1666 frr;\
   groupadd -g 1667 frrvty;\
   useradd -u 1666 -g 1666 -G 1667 -m -s /bin/bash frr;\
   useradd -u 1667 -g 1667 -m -s /bin/bash frrvty;\
   cd /usr/local;\
-  V=$(curl -s $DURL/sw/opensource/libyang/bin/version.txt | grep ^libyang: | awk '{print $2}');\
-  curl $DOPT $DURL/sw/opensource/libyang/bin/libyang-$V-$OSN-$OSA.tar.gz | tar xzf -;\
+  V=$(curl -s $SRC_URI/sw/oss/libyang/bin/version.txt | grep ^libyang: | awk '{print $2}');\
+  curl $SRC_OPT $SRC_URI/sw/oss/libyang/bin/libyang-$V-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv libyang-$V libyang;\
   echo "info.vers = libyang/$V" >> /tmp/vers.txt;\
-  curl $DOPT $DURL/sw/opensource/frr/bin/frr-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
+  curl $SRC_OPT $SRC_URI/sw/oss/frr/bin/frr-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv frr-$VER frr;\
   mkdir -pv etc/frr;\
   touch etc/frr/frr.conf;\
@@ -46,7 +46,7 @@ RUN set -eux;\
   touch etc/frr/vrrpd.conf;\
   chown frr /run;\
   S=zlocal-frr.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/101810-frr/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/101810-frr/files/$S || echo Script $S not available;\
   ls -l /usr/local;\
   zebra --version | sed '/--/{s/ /\n  /g}';
 

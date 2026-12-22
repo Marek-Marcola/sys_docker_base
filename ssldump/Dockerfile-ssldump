@@ -28,6 +28,7 @@ RUN set -eux;\
   cd /usr/local;\
   curl $SRC_OPT $SRC_URI/sw/oss/ssldump/bin/ssldump-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv ssldump-$VER ssldump;\
+  ls -l /usr/local;\
   mkdir -pv /work;\
   ssldump -v;
 

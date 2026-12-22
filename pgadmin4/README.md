@@ -5,7 +5,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-pgadmin4-dc1
+    # cat /usr/local/etc/cman.d/c-pgadmin4-dc1
     : ${V:=m.m.p}
     : ${I:=scr.dc.local:5443/is/pgadmin4:$V}
     OPTS=(

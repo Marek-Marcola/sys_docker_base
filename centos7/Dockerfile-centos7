@@ -54,6 +54,13 @@ RUN set -eux;\
   mkdir -pv /opt/local/etc/modulefiles;\
   S=zlocal-cdev-image.sh;\
   curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/999210-cdev/files/$S || echo Script $S not available;\
+  S=zlocal-git.sh;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/101523-scm_git/files/$S || echo Script $S not available;\
+  cd /usr/local;\
+  V=$(curl -s $SRC_URI/sw/oss/git/bin/version.txt | grep ^git-$OSN: | tail -1 | awk '{print $2}');\
+  curl $SRC_OPT $SRC_URI/sw/oss/git/bin/git-$V-$OSN-$OSA.tar.gz | tar xzf -;\
+  ln -snfv git-$V git;\
+  ls -l /usr/local;\
   cat /etc/redhat-release;
 
 RUN set -eux;\

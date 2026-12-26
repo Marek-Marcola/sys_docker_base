@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -20,23 +20,23 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN set -eux;\
   mv -v /cmd.d/190-ep-supervisord.sh.disabled /cmd.d/190-ep-supervisord.sh;\
-  if expr match $OSN centos; then\
+  if expr "$OSN" : centos; then\
     yum -y install lzo lz4;\
     yum clean all;\
   fi;\
   [ -z "$(id -g none)" ] && groupadd -g 666 none;\
   [ -z "$(id -u none)" ] && useradd -u 666 -g 666 -m -s /bin/bash none;\
   cd /usr/local;\
-  V=$(curl -s $DURL/sw/opensource/openssl/bin/version.txt | grep ^openssl: | awk '{print $2}');\
-  curl $DOPT $DURL/sw/opensource/openssl/bin/openssl-$V-$OSN-$OSA.tar.gz | tar xzf -;\
+  V=$(curl -s $SRC_URI/sw/oss/openssl/bin/version.txt | grep ^openssl: | awk '{print $2}');\
+  curl $SRC_OPT $SRC_URI/sw/oss/openssl/bin/openssl-$V-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv openssl-$V openssl;\
   chown -R root:root openssl-$V;\
-  curl $DOPT $DURL/sw/opensource/openvpn/bin/openvpn-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
+  curl $SRC_OPT $SRC_URI/sw/oss/openvpn/bin/openvpn-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv openvpn-$VER openvpn;\
   chown -R root:root openvpn-$VER;\
   mkdir -pv /usr/local/etc/openvpn;\
   S=zlocal-openvpn.sh;\
-  curl $DOPT -o /etc/profile.d/$S $DURL/pkb/pb/playbooks/101050-openvpn/files/$S || echo Script $S not available;\
+  curl $SRC_OPT -o /etc/profile.d/$S $SRC_URI/pkb/pb/playbooks/101050-openvpn/files/$S || echo Script $S not available;\
   /usr/local/openssl/bin/openssl version;\
   openvpn --version|fold -w 60 -s;
 

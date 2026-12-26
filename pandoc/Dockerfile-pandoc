@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -18,7 +18,7 @@ ENV PATH /usr/local/pandoc-$VER/bin:$PATH
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN set -eux;\
-  if expr match $OSN debian; then\
+  if expr "$OSN" : debian; then\
     export DEBIAN_FRONTEND=noninteractive;\
     apt-get update;\
     apt-get -yqq --no-install-recommends --no-install-suggests install texlive;\
@@ -27,7 +27,7 @@ RUN set -eux;\
   cd /usr/local;\
   mkdir -pv pandoc-$VER;\
   ln -snfv pandoc-$VER pandoc;\
-  curl $DOPT $DURL/sw/oss/pandoc/bin/pandoc-$VER-linux-amd64.tar.gz | tar xzf - --strip-components=1 -C pandoc;\
+  curl $SRC_OPT $SRC_URI/sw/oss/pandoc/bin/pandoc-$VER-linux-amd64.tar.gz | tar xzf - --strip-components=1 -C pandoc;\
   chown -R root:root pandoc-$VER;\
   ls -l /usr/local;\
   pandoc -v;

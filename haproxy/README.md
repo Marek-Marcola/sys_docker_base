@@ -26,7 +26,7 @@ cman env:
     )
 
     # cat /usr/local/etc/cman.d/c-haproxy-portal-dc1
-    : ${V:=m.m.p}
+    : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/haproxy:$V}
     OPTS=(
     --publish $(n2a lbe1i):5501:5501

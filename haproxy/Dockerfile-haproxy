@@ -33,7 +33,7 @@ RUN set -eux;\
   groupadd -g 188 haproxy;\
   useradd -r -u 188 -g 188 -m -s /bin/bash haproxy;\
   cd /usr/local;\
-  curl $SRC_OPT $SRC_URI/sw/opensource/haproxy/bin/haproxy-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
+  curl $SRC_OPT $SRC_URI/sw/oss/haproxy/bin/haproxy-$VER-$OSN-$OSA.tar.gz | tar xzf -;\
   ln -snfv haproxy-$VER haproxy;\
   chown -R root:root haproxy-$VER;\
   mkdir -pv etc/haproxy;\

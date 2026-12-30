@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -25,11 +25,11 @@ RUN set -eux;\
   mkdir -pv nexus-$VER;\
   ln -snfv nexus-$VER nexus;\
   if [ "$(echo $FROM|cut -d: -f2)" = "11" ]; then\
-    curl $DOPT $DURL/sw/opensource/nexus/bin/nexus-$VER-java11-unix.tar.gz | tar xzf - --strip-components=1 -C nexus;\
+    curl $SRC_OPT $SRC_URI/sw/oss/nexus/bin/nexus-$VER-java11-unix.tar.gz | tar xzf - --strip-components=1 -C nexus;\
   elif [ "$(echo $FROM|cut -d: -f2)" = "1.8" ]; then\
-    curl $DOPT $DURL/sw/opensource/nexus/bin/nexus-$VER-java8-unix.tar.gz | tar xzf - --strip-components=1 -C nexus;\
+    curl $SRC_OPT $SRC_URI/sw/oss/nexus/bin/nexus-$VER-java8-unix.tar.gz | tar xzf - --strip-components=1 -C nexus;\
   else\
-    curl $DOPT $DURL/sw/opensource/nexus/bin/nexus-$VER-linux-x86_64.tar.gz | tar xzf - --strip-components=1 -C nexus;\
+    curl $SRC_OPT $SRC_URI/sw/oss/nexus/bin/nexus-$VER-linux-x86_64.tar.gz | tar xzf - --strip-components=1 -C nexus;\
   fi;\
   sed -i.b$(date +%y%m%d) 's%#run_as_user=.*%run_as_user="nexus"%' /usr/local/nexus/nexus/bin/nexus;\
   sed -i.b$(date +%y%m%d) 's%../sonatype-work%/var/opt%' /usr/local/nexus/nexus/bin/nexus.vmoptions;\

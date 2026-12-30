@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -21,7 +21,7 @@ RUN set -eux;\
   cd /usr/local;\
   mkdir -pv node_exporter-$VER;\
   ln -snfv node_exporter-$VER node_exporter;\
-  curl $DOPT $DURL/sw/oss/prometheus/bin/node_exporter-$VER.linux-amd64.tar.gz | tar xvzf - --strip-components=1 -C node_exporter;\
+  curl $SRC_OPT $SRC_URI/sw/oss/prometheus/bin/node_exporter-$VER.linux-amd64.tar.gz | tar xvzf - --strip-components=1 -C node_exporter;\
   chown -R root:root /usr/local/node_exporter-$VER;\
   node_exporter --version;
 

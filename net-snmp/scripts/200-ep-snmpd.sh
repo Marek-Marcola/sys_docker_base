@@ -10,11 +10,11 @@ echo "    NETSNMPD_CONF = $NETSNMPD_CONF"
 echo "    NETSNMPD_OPTS = $NETSNMPD_OPTS"
 echo
 
-if [ ! -f $NETSNMPD_CONF ]; then
+if [[ ! -f $NETSNMPD_CONF ]]; then
   echo "E: no config file: $NETSNMPD_CONF"
   exit 1
 fi
 
 set -x
 snmpd -v
-exec snmpd -f -Lo -u none -g none -c $NETSNMPD_CONF $NETSNMPD_OPTS
+exec snmpd -f -Lo -u none -g none -c "$NETSNMPD_CONF" $NETSNMPD_OPTS

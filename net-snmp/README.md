@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-net-snmp
+    # cat /usr/local/etc/cman.d/c-net-snmp
     : ${V:=x.y.z}
     : ${I:=scr.dc.local:5443/is/net-snmp:$V}
     OPTS=(

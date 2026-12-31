@@ -13,11 +13,11 @@ hadolint --version
 
 DF=$(ls Dockerfile* 2>/dev/null)
 
-if [[ -n "$CONTAINER_ARGS" ]]; then
+if [[ -n $CONTAINER_ARGS ]]; then
   set -x
-  hadolint $SHELLCHECK_OPTS "${CONTAINER_ARGS[@]}"
+  hadolint $HADOLINT_OPTS "${CONTAINER_ARGS[@]}"
   { set +x; } 2>/dev/null
-elif [ -n "$DF" ]; then
+elif [[ -n $DF ]]; then
   for f in $DF; do
     echo
     set -x

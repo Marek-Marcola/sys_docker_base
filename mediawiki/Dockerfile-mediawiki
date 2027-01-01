@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -19,7 +19,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN set -eux;\
   cd /usr/local;\
-  curl $DOPT $DURL/sw/oss/mediawiki/${VER%.*}/mediawiki-$VER.tar.gz | tar xzf -;\
+  curl $SRC_OPT $SRC_URI/sw/oss/mediawiki/${VER%.*}/mediawiki-$VER.tar.gz | tar xzf -;\
   ln -snfv mediawiki-$VER mediawiki;\
   cd mediawiki;\
   mv -v images images.b$(date +%y%m%d);\

@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -17,7 +17,7 @@ ENV INFO_DATE=$DATE INFO_REPO=$REPO INFO_VER=$VER INFO_FROM=$FROM
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN set -eux;\
-  curl $DOPT -o /as-apps/netxms-websvc.war $DURL/sw/opensource/netxms/war/netxms-websvc-$VER.war;\
+  curl $SRC_OPT -o /as-apps/netxms-websvc.war $SRC_URI/sw/oss/netxms/war/netxms-websvc-$VER.war;\
   mkdir -pv /usr/local/etc/netxms-websvc;\
   ln -sv /usr/local/etc/netxms-websvc/nxapisrv.properties /as-prop/;\
   ls -l /usr/local;

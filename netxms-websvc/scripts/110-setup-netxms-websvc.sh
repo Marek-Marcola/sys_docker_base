@@ -6,9 +6,9 @@ echo "env config:"
 echo "    NETXMS_PREFIX = $NETXMS_PREFIX"
 echo
 
-if [ "$NETXMS_PREFIX" != "" ]; then
+if [[ -n $NETXMS_PREFIX ]]; then
   set -x
-  mv -v /as-apps/netxms-websvc.war /as-apps/${NETXMS_PREFIX}netxms-websvc.war
+  mv -v /as-apps/netxms-websvc.war /as-apps/"${NETXMS_PREFIX}"netxms-websvc.war
   { set +ex; } 2>/dev/null
 fi
 

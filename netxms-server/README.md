@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-netxms-server-dc1
+    # cat /usr/local/etc/cman.d/c-netxms-server-dc1
     : ${V:=m.m.p}
     : ${I:=scr.dc.local:5443/is/netxms-server:$V}
     OPTS=(

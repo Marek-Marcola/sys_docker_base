@@ -10,7 +10,7 @@ echo "    MKTXP_CONF = $MKTXP_CONF"
 echo "    MKTXP_OPTS = $MKTXP_OPTS"
 echo
 
-if [ ! -d $MKTXP_CONF ]; then
+if [[ ! -d $MKTXP_CONF ]]; then
   echo "E: no config directory: $MKTXP_CONF"
   exit 1
 fi
@@ -18,4 +18,4 @@ fi
 set -x
 mktxp info
 exec setpriv --reuid=666 --regid=666 --clear-groups --no-new-privs \
-  mktxp --cfg-dir $MKTXP_CONF $MKTXP_OPTS
+  mktxp --cfg-dir "$MKTXP_CONF" $MKTXP_OPTS

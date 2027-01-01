@@ -11,7 +11,7 @@ Deploy
 ------
 cman env:
 
-    # cat /usr/local/etc/cman.d/ap-mktxp-dc1
+    # cat /usr/local/etc/cman.d/c-mktxp-dc1
     : ${V:=m.m.p}
     : ${I:=scr.dc.local:5443/is/mktxp:$V}
     OPTS=(

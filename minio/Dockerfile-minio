@@ -5,8 +5,8 @@ ARG DATE
 ARG FROM
 ARG REPO
 ARG VER
-ARG DURL
-ARG DOPT
+ARG SRC_URI
+ARG SRC_OPT
 
 LABEL info.from="$FROM"
 LABEL info.name="$REPO:$VER"
@@ -23,8 +23,8 @@ RUN set -eux;\
   cd /usr/local;\
   mkdir -pv minio-$VER;\
   ln -snfv minio-$VER minio;\
-  curl $DOPT -o minio/minio $DURL/sw/opensource/minio/bin/minio-$VER;\
-  curl $DOPT -o minio/mc $DURL/sw/opensource/minio/bin/mc;\
+  curl $SRC_OPT -o minio/minio $SRC_URI/sw/oss/minio/bin/minio-$VER;\
+  curl $SRC_OPT -o minio/mc $SRC_URI/sw/oss/minio/bin/mc;\
   chmod a+x minio/m*;\
   mkdir -pv /var/opt/minio/main;\
   chown none:none /var/opt/minio/main;\

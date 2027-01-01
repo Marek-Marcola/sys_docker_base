@@ -12,7 +12,7 @@ echo "    USER = $USER"
 echo "    PASS = $PASS"
 echo
 
-if [ ! -d $DATA ]; then
+if [[ ! -d $DATA ]]; then
   echo "E: no data directory: $DATA"
   exit 1
 fi
@@ -22,4 +22,4 @@ export MINIO_ROOT_PASSWORD=$PASS
 
 set -x
 exec setpriv --reuid=666 --regid=666 --clear-groups --no-new-privs \
-  minio server $DATA
+  minio server "$DATA"
